@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZKATU AI-Advisor — Элективті пәндерді таңдау жүйесі</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <div class="brand">
+            <div class="logo-badge">БҚАТУ</div>
+            <div>
+                <h1>Жәңгір хан университеті</h1>
+                <span>AI-негізінде элективті пәндерді таңдау платформасы • Орал</span>
+            </div>
+        </div>
+        <div class="plan-counter" id="planSummaryBtn">
+            Менің ЖОЖ (ИУП): <strong id="selectedCredits">0</strong> / 15 кредит
+        </div>
+    </div>
+</header>
+
+<main class="container main-grid">
+    <aside class="sidebar">
+        <section class="card ai-form-card">
+            <h2>✨ ЖИ Жеке іріктеу</h2>
+            <p class="subtitle">Бағытыңыз бен мақсатыңызды көрсетіңіз, ЖИ сізге ең тиімді пәндерді таңдап береді.</p>
+
+            <form id="aiRecommendForm">
+                <label for="institute">Институт:</label>
+                <select id="institute" required>
+                    <option value="">Барлық институттар</option>
+                    <option value="Ақпараттық технологиялар институты">Ақпараттық технологиялар институты</option>
+                    <option value="Политехникалық институт">Политехникалық институт</option>
+                    <option value="Агротехнологиялық институт">Агротехнологиялық институт</option>
+                    <option value="Экономика және бизнес институты">Экономика және бизнес институты</option>
+                    <option value="Ветеринарлық медицина және мал шаруашылығы институты">Ветеринарлық медицина және мал шаруашылығы</option>
+                </select>
+
+                <label>Қызығушылық бағыттары:</label>
+                <div class="tags-selector" id="interestTags">
+                    <button type="button" class="tag-btn" data-tag="ai">Жасанды интеллект</button>
+                    <button type="button" class="tag-btn" data-tag="programming">Бағдарламалау</button>
+                    <button type="button" class="tag-btn" data-tag="data">Деректер талдау</button>
+                    <button type="button" class="tag-btn" data-tag="iot">IoT / Робототехника</button>
+                    <button type="button" class="tag-btn" data-tag="agro">Цифрлық агро</button>
+                    <button type="button" class="tag-btn" data-tag="energy">Жасыл энергетика</button>
+                    <button type="button" class="tag-btn" data-tag="business">Стартап / Бизнес</button>
+                    <button type="button" class="tag-btn" data-tag="security">Киберқауіпсіздік</button>
+                </div>
+
+                <label for="careerGoal">Болашақ мамандық / Мансаптық мақсат:</label>
+                <input type="text" id="careerGoal" placeholder="Мысалы: Data Scientist, Инженер, Стартап...">
+
+                <button type="submit" class="btn-primary">ЖИ ұсыныстарын алу</button>
+            </form>
+        </section>
+
+        <section class="card chat-card">
+            <h2>🤖 AI Академиялық кеңесші</h2>
+            <div class="chat-box" id="chatBox">
+                <div class="msg ai">
+                    Сәлем! Мен Жәңгір хан университетінің AI-кеңесшісімін. Элективті пәндер, кредиттер немесе мамандық бағыттары бойынша сұрақ қойыңыз.
+                </div>
+            </div>
+            <form id="chatForm" class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Сұрағыңызды жазыңыз..." required>
+                <button type="submit" class="btn-secondary">Жіберу</button>
+            </form>
+        </section>
+    </aside>
+
+    <section class="content-area">
+        <div class="catalog-header">
+            <div>
+                <h2 id="catalogTitle">Элективті пәндер каталогы</h2>
+                <p id="catalogSubtitle">БҚАТУ білім беру бағдарламаларына арналған таңдау компоненттері</p>
+            </div>
+            <button type="button" id="resetBtn" class="btn-outline">Барлығын көрсету</button>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid"></div>
+
+        <section class="card iup-section">
+            <div class="iup-header">
+                <h3>📋 Таңдалған пәндер (Жеке оқу жоспарының жобасы)</h3>
+                <button type="button" id="exportPlanBtn" class="btn-gold">Жоспарды сақтау / Жүктеу</button>
+            </div>
+            <ul id="selectedList" class="selected-list">
+                <li class="empty-msg">Әзірге бірде-бір пән таңдалмаған. Тізімнен «Жоспарға қосу» батырмасын басыңыз.</li>
+            </ul>
+        </section>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
